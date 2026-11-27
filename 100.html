@@ -138,6 +138,17 @@
 </style>
 </head>
 <body>
+
+
+  <div class="controls">
+    <div class="ctl-row">
+      <button class="play" id="playBtn" aria-label="播放/暂停">▶</button>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+      <div class="times"><span id="tCur">0:00</span> / <span id="tAll">5:24</span></div>
+    </div>
+    <div class="status" id="status">唱针待落下 · 点播放键开始</div>
+  </div>
+</div>  
 <div class="screen">
   <div class="head">
     <h1>雨巷<span class="accent">佳人</span></h1>
@@ -162,15 +173,7 @@
     <audio id="track" preload="auto" src="https://files.catbox.moe/p4diqw.mp3"></audio>
   </div>
 
-  <div class="controls">
-    <div class="ctl-row">
-      <button class="play" id="playBtn" aria-label="播放/暂停">▶</button>
-      <div class="bar" id="bar"><i id="barFill"></i></div>
-      <div class="times"><span id="tCur">0:00</span> / <span id="tAll">5:24</span></div>
-    </div>
-    <div class="status" id="status">唱针待落下 · 点播放键开始</div>
-  </div>
-</div>
+
 <script>
 "use strict";
 
