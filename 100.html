@@ -26,11 +26,6 @@
     padding:18px 14px 30px;
   }
   .screen{max-width:1080px;margin:0 auto}
-  .head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 2px 12px}
-  .head h1{font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:clamp(26px,4.5vw,40px);margin:0;font-weight:400;letter-spacing:.06em;color:#fdf3d0;text-shadow:0 2px 18px rgba(255,202,122,.25)}
-  .head h1 .accent{color:var(--gold)}
-  .head .byline{font-size:13px;color:#b9d8cd;letter-spacing:.14em}
-  .head .byline b{color:var(--gold);font-weight:600}
 
   .stage{
     position:relative;width:100%;aspect-ratio:16/9;max-height:76vh;margin:0 auto;
@@ -74,13 +69,6 @@
   .sleeveR{transform-origin:top left;animation:sleeve 5s ease-in-out infinite alternate-reverse}
   @keyframes sleeve{from{transform:rotate(-3deg)}to{transform:rotate(3.5deg)}}
 
-  .badge{
-    position:absolute;top:12px;left:12px;z-index:6;
-    padding:6px 14px;border-radius:99px;background:rgba(5,14,17,.55);border:1px solid rgba(255,202,122,.3);
-    font-size:12.5px;letter-spacing:.18em;color:#ffe9bd;backdrop-filter:blur(6px);
-  }
-  .badge i{font-style:normal;color:var(--jade);margin-right:7px}
-
   .titlecard{
     position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
     text-align:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 1s ease;
@@ -115,7 +103,7 @@
   .k-idle{font-size:clamp(20px,3.6vw,32px);color:var(--gold);letter-spacing:.5em;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 
   .controls{
-    margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    margin-bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;
     padding:12px 16px 13px;backdrop-filter:blur(10px);
   }
   .ctl-row{display:flex;align-items:center;gap:14px}
@@ -139,27 +127,6 @@
 </head>
 <body>
 <div class="screen">
-  <div class="head">
-    <h1>雨巷<span class="accent">佳人</span></h1>
-    <div class="byline">作词 <b>修篱种菊</b> · 作曲 <b>金琳琳</b> · 演唱 <b>马健</b></div>
-  </div>
-
-  <div class="stage" id="stage">
-    <div class="badge"><i>♪</i>雨巷佳人 · 马健</div>
-    <div class="titlecard" id="titlecard">
-      <div class="t-kick">江 南 · 雨 巷</div>
-      <div class="t-name">雨巷佳</div>
-      <div class="t-rule"></div>
-      <div class="t-credits">作词 <b>修篱种菊</b><br/>作曲 <b>金琳琳</b><br/>演唱 <b>马健</b></div>
-      <div class="t-sub">翻 唱· 安雨静</div>
-    </div>
-    <div class="karaoke">
-      <div class="k-prev" id="kPrev"></div>
-      <div class="k-cur" id="kCur"><span class="k-base" id="kBase"></span><span class="k-fill" id="kFill"></span></div>
-      <div class="k-next" id="kNext"></div>
-    </div>
-
-    <audio id="track" preload="auto" src="https://files.catbox.moe/p4diqw.mp3"></audio>
   </div>
 
   <div class="controls">
@@ -170,6 +137,24 @@
     </div>
     <div class="status" id="status">唱针待落下 · 点播放键开始</div>
   </div>
+
+  <div class="stage" id="stage">
+    <div class="titlecard" id="titlecard">
+      <div class="t-kick">江 南 · 雨 巷</div>
+      <div class="t-name">雨巷佳人</div>
+      <div class="t-rule"></div>
+      <div class="t-credits">作词 <b>修篱种菊</b><br/>作曲 <b>金琳琳</b><br/>演唱 <b>马健</b></div>
+      <div class="t-sub">翻唱：安雨静</div>
+    </div>
+    <div class="karaoke">
+      <div class="k-prev" id="kPrev"></div>
+      <div class="k-cur" id="kCur"><span class="k-base" id="kBase"></span><span class="k-fill" id="kFill"></span></div>
+      <div class="k-next" id="kNext"></div>
+    </div>
+
+    <audio id="track" preload="auto" src="https://files.catbox.moe/p4diqw.mp3"></audio>
+  </div>
+
 </div>
 <script>
 "use strict";
@@ -455,59 +440,58 @@ watercenter: function(p){ return '<svg viewBox="0 0 1280 720" preserveAspectRati
 };
 </script>
 <script>
-	(function(){
-	"use strict";
-	var LINES = [
-	{ n: 1, text: "你从江南雨巷里走来", start: 24.86, sing_end: 32.86, disp_end: 32.81, scene: "alley", night: 0, alt: 0 },
-	{ n: 2, text: "柔柔春风亲吻你裙摆", start: 32.86, sing_end: 40.17, disp_end: 41.67, scene: "breeze", night: 0, alt: 1 },
-	{ n: 3, text: "小桥流水乌篷船的浆声", start: 41.72, sing_end: 47.66, disp_end: 49.85, scene: "boat", night: 0, alt: 0 },
-	{ n: 4, text: "醉了醒了那沉静楼台", start: 49.9, sing_end: 57.94, disp_end: 57.89, scene: "tower", night: 0, alt: 1 },
-	{ n: 5, text: "你从如诗画卷里走来", start: 57.94, sing_end: 66.14, disp_end: 66.29, scene: "scroll", night: 0, alt: 0 },
-	{ n: 6, text: "嘈杂切切琴音落玉盘", start: 66.34, sing_end: 74.06, disp_end: 74.21, scene: "pipa", night: 0, alt: 1 },
-	{ n: 7, text: "丝丝缕缕吴侬细语呢喃", start: 74.26, sing_end: 83, disp_end: 82.48, scene: "whisper", night: 0, alt: 0 },
-	{ n: 8, text: "羞了含苞待放的那朵莲", start: 82.53, sing_end: 88.37, disp_end: 89.19, scene: "lotusbud", night: 0, alt: 1 },
-	{ n: 9, text: "俏丽的身影起舞翩翩", start: 89.24, sing_end: 98.6, disp_end: 98.08, scene: "dance", night: 0, alt: 0 },
-	{ n: 10, text: "芳华逝去你却妩媚依然", start: 98.13, sing_end: 105, disp_end: 106.21, scene: "years", night: 0, alt: 1 },
-	{ n: 11, text: "倩影倒映在平静的湖面", start: 106.26, sing_end: 114.6, disp_end: 114.59, scene: "reflect", night: 0, alt: 0 },
-	{ n: 12, text: "怎叫人不为你顾盼迷恋", start: 114.64, sing_end: 122.64, disp_end: 123.21, scene: "glance", night: 0, alt: 1 },
-	{ n: 13, text: "油纸伞下清丽旖旎诗行", start: 123.26, sing_end: 131.26, disp_end: 131.61, scene: "umbrella", night: 0, alt: 0 },
-	{ n: 14, text: "石拱桥记忆着多少古往", start: 131.66, sing_end: 139.1, disp_end: 138.65, scene: "archbridge", night: 0, alt: 1 },
-	{ n: 15, text: "江南雨巷的平江府姑娘", start: 138.7, sing_end: 147.28, disp_end: 146.41, scene: "girl", night: 0, alt: 0 },
-	{ n: 16, text: "亭亭玉立宛在那水中央", start: 146.46, sing_end: 155.06, disp_end: 161.06, scene: "watercenter", night: 0, alt: 1 },
-	{ n: 17, text: "你从如诗画卷里走来", start: 175.98, sing_end: 183.06, disp_end: 184.21, scene: "scroll", night: 0, alt: 0 },
-	{ n: 18, text: "嘈杂切切琴音落玉盘", start: 184.26, sing_end: 191.94, disp_end: 192.09, scene: "pipa", night: 0, alt: 1 },
-	{ n: 19, text: "丝丝缕缕吴侬细语呢喃", start: 192.14, sing_end: 200.8, disp_end: 200.73, scene: "whisper", night: 0, alt: 0 },
-	{ n: 20, text: "羞了含苞待放的那朵莲", start: 200.78, sing_end: 206.18, disp_end: 207.33, scene: "lotusbud", night: 0, alt: 1 },
-	{ n: 21, text: "俏丽的身影起舞翩翩", start: 207.38, sing_end: 215.98, disp_end: 216.15, scene: "dance", night: 1, alt: 0 },
-	{ n: 22, text: "芳华逝去你却妩媚依然", start: 216.2, sing_end: 223, disp_end: 224.17, scene: "years", night: 1, alt: 1 },
-	{ n: 23, text: "倩影倒映在平静的湖面", start: 224.22, sing_end: 231.98, disp_end: 232.33, scene: "reflect", night: 1, alt: 0 },
-	{ n: 24, text: "怎叫人不为你顾盼迷恋", start: 232.38, sing_end: 240.68, disp_end: 241.15, scene: "glance", night: 1, alt: 1 },
-	{ n: 25, text: "油纸伞下清丽旖旎诗行", start: 241.2, sing_end: 248.46, disp_end: 248.81, scene: "umbrella", night: 1, alt: 0 },
-	{ n: 26, text: "石拱桥记忆着多少古往", start: 248.86, sing_end: 256.96, disp_end: 256.51, scene: "archbridge", night: 1, alt: 1 },
-	{ n: 27, text: "江南雨巷的平江府姑娘", start: 256.56, sing_end: 264.92, disp_end: 264.15, scene: "girl", night: 1, alt: 0 },
-	{ n: 28, text: "亭亭玉立宛在那水中央", start: 264.2, sing_end: 273.16, disp_end: 273.75, scene: "watercenter", night: 1, alt: 1 },
-	{ n: 29, text: "油纸伞下清丽旖旎诗行", start: 273.8, sing_end: 281.16, disp_end: 281.31, scene: "scroll", night: 0, alt: 0 },
-	{ n: 30, text: "石拱桥记忆着多少古往", start: 281.36, sing_end: 288.96, disp_end: 289.11, scene: "archbridge", night: 1, alt: 1 },
-	{ n: 31, text: "江南雨巷的平江府姑娘", start: 289.16, sing_end: 297.56, disp_end: 297.75, scene: "girl", night: 1, alt: 0 },
-	{ n: 32, text: "亭亭玉立宛在那水中央", start: 297.8, sing_end: 305.16, disp_end: 304.51, scene: "watercenter", night: 0, alt: 1 },
-	{ n: 33, text: "亭亭玉立宛在那水中央", start: 304.56, sing_end: 316.58, disp_end: 322.58, scene: "watercenter", night: 0, alt: 0 }
-	];
-	var DUR = 323.92;
-	var stage=document.getElementById("stage"), titlecard=document.getElementById("titlecard"),
-	tcSub=titlecard.querySelector(".t-sub"),
-	audio=document.getElementById("track"), btn=document.getElementById("playBtn"),
-	bar=document.getElementById("bar"), barFill=document.getElementById("barFill"),
-	tCur=document.getElementById("tCur"), tAll=document.getElementById("tAll"),
-	status=document.getElementById("status"),
-	kPrev=document.getElementById("kPrev"), kBase=document.getElementById("kBase"),
-	kFill=document.getElementById("kFill"), kNext=document.getElementById("kNext"),
-	kCur=document.getElementById("kCur");
-	var hasSrc = !!(audio.getAttribute("src")||"").trim();
-	var demo=!hasSrc, playing=false, demoT=0, lastStamp=0, rafId=0;
-	var sceneCache={}, curSceneEl=null, curSceneKey="", uid=0;
+(function(){
+  "use strict";
+  var LINES = [
+    { n: 1, text: "你从江南雨巷里走来", start: 24.86, sing_end: 32.86, disp_end: 32.81, scene: "alley", night: 0, alt: 0 },
+    { n: 2, text: "柔柔春风亲吻你裙摆", start: 32.86, sing_end: 40.17, disp_end: 41.67, scene: "breeze", night: 0, alt: 1 },
+    { n: 3, text: "小桥流水乌篷船的浆声", start: 41.72, sing_end: 47.66, disp_end: 49.85, scene: "boat", night: 0, alt: 0 },
+    { n: 4, text: "醉了醒了那沉静楼台", start: 49.9, sing_end: 57.94, disp_end: 57.89, scene: "tower", night: 0, alt: 1 },
+    { n: 5, text: "你从如诗画卷里走来", start: 57.94, sing_end: 66.14, disp_end: 66.29, scene: "scroll", night: 0, alt: 0 },
+    { n: 6, text: "嘈杂切切琴音落玉盘", start: 66.34, sing_end: 74.06, disp_end: 74.21, scene: "pipa", night: 0, alt: 1 },
+    { n: 7, text: "丝丝缕缕吴侬细语呢喃", start: 74.26, sing_end: 83, disp_end: 82.48, scene: "whisper", night: 0, alt: 0 },
+    { n: 8, text: "羞了含苞待放的那朵莲", start: 82.53, sing_end: 88.37, disp_end: 89.19, scene: "lotusbud", night: 0, alt: 1 },
+    { n: 9, text: "俏丽的身影起舞翩翩", start: 89.24, sing_end: 98.6, disp_end: 98.08, scene: "dance", night: 0, alt: 0 },
+    { n: 10, text: "芳华逝去你却妩媚依然", start: 98.13, sing_end: 105, disp_end: 106.21, scene: "years", night: 0, alt: 1 },
+    { n: 11, text: "倩影倒映在平静的湖面", start: 106.26, sing_end: 114.6, disp_end: 114.59, scene: "reflect", night: 0, alt: 0 },
+    { n: 12, text: "怎叫人不为你顾盼迷恋", start: 114.64, sing_end: 122.64, disp_end: 123.21, scene: "glance", night: 0, alt: 1 },
+    { n: 13, text: "油纸伞下清丽旖旎诗行", start: 123.26, sing_end: 131.26, disp_end: 131.61, scene: "umbrella", night: 0, alt: 0 },
+    { n: 14, text: "石拱桥记忆着多少古往", start: 131.66, sing_end: 139.1, disp_end: 138.65, scene: "archbridge", night: 0, alt: 1 },
+    { n: 15, text: "江南雨巷的平江府姑娘", start: 138.7, sing_end: 147.28, disp_end: 146.41, scene: "girl", night: 0, alt: 0 },
+    { n: 16, text: "亭亭玉立宛在那水中央", start: 146.46, sing_end: 155.06, disp_end: 161.06, scene: "watercenter", night: 0, alt: 1 },
+    { n: 17, text: "你从如诗画卷里走来", start: 175.98, sing_end: 183.06, disp_end: 184.21, scene: "scroll", night: 0, alt: 0 },
+    { n: 18, text: "嘈杂切切琴音落玉盘", start: 184.26, sing_end: 191.94, disp_end: 192.09, scene: "pipa", night: 0, alt: 1 },
+    { n: 19, text: "丝丝缕缕吴侬细语呢喃", start: 192.14, sing_end: 200.8, disp_end: 200.73, scene: "whisper", night: 0, alt: 0 },
+    { n: 20, text: "羞愧含苞待放的那朵莲", start: 200.78, sing_end: 206.18, disp_end: 207.33, scene: "lotusbud", night: 0, alt: 1 },
+    { n: 21, text: "俏丽的身影起舞翩翩", start: 207.38, sing_end: 215.98, disp_end: 216.15, scene: "dance", night: 1, alt: 0 },
+    { n: 22, text: "芳华逝去你却妩媚依然", start: 216.2, sing_end: 223, disp_end: 224.17, scene: "years", night: 1, alt: 1 },
+    { n: 23, text: "倩影倒映在平静的湖面", start: 224.22, sing_end: 231.98, disp_end: 232.33, scene: "reflect", night: 1, alt: 0 },
+    { n: 24, text: "怎叫人不为你顾盼迷恋", start: 232.38, sing_end: 240.68, disp_end: 241.15, scene: "glance", night: 1, alt: 1 },
+    { n: 25, text: "油纸伞下清丽旖旎诗行", start: 241.2, sing_end: 248.46, disp_end: 248.81, scene: "umbrella", night: 1, alt: 0 },
+    { n: 26, text: "石拱桥记忆着多少古往", start: 248.86, sing_end: 256.96, disp_end: 256.51, scene: "archbridge", night: 1, alt: 1 },
+    { n: 27, text: "江南雨巷的平江府姑娘", start: 256.56, sing_end: 264.92, disp_end: 264.15, scene: "girl", night: 1, alt: 0 },
+    { n: 28, text: "亭亭玉立宛在那水中央", start: 264.2, sing_end: 273.16, disp_end: 273.75, scene: "watercenter", night: 1, alt: 1 },
+    { n: 29, text: "你从如诗画卷里走来", start: 273.8, sing_end: 281.16, disp_end: 281.31, scene: "scroll", night: 0, alt: 0 },
+    { n: 30, text: "石拱桥记忆着多少古往", start: 281.36, sing_end: 288.96, disp_end: 289.11, scene: "archbridge", night: 1, alt: 1 },
+    { n: 31, text: "江南雨巷的平江府姑娘", start: 289.16, sing_end: 297.56, disp_end: 297.75, scene: "girl", night: 1, alt: 0 },
+    { n: 32, text: "亭亭玉立宛在那水中央", start: 297.8, sing_end: 305.16, disp_end: 304.51, scene: "watercenter", night: 0, alt: 1 },
+    { n: 33, text: "亭亭玉立宛在那水中央", start: 304.56, sing_end: 316.58, disp_end: 322.58, scene: "watercenter", night: 0, alt: 0 }
+  ];
+  var DUR = 323.92;
+  var stage=document.getElementById("stage"), titlecard=document.getElementById("titlecard"),
+      audio=document.getElementById("track"), btn=document.getElementById("playBtn"),
+      bar=document.getElementById("bar"), barFill=document.getElementById("barFill"),
+      tCur=document.getElementById("tCur"), tAll=document.getElementById("tAll"),
+      status=document.getElementById("status"),
+      kPrev=document.getElementById("kPrev"), kBase=document.getElementById("kBase"),
+      kFill=document.getElementById("kFill"), kNext=document.getElementById("kNext"),
+      kCur=document.getElementById("kCur");
+  var hasSrc = !!(audio.getAttribute("src")||"").trim();
+  var demo=!hasSrc, playing=false, demoT=0, lastStamp=0, rafId=0;
+  var sceneCache={}, curSceneEl=null, curSceneKey="", uid=0;
 
-	function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
-	function dur(){ return (!demo && audio.duration && isFinite(audio.duration)) ? audio.duration : DUR; }
+  function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+  function dur(){ return (!demo && audio.duration && isFinite(audio.duration)) ? audio.duration : DUR; }
   function now(){ return demo ? demoT : (audio.currentTime||0); }
 
   function showScene(key, night, alt){
@@ -553,9 +537,9 @@ watercenter: function(p){ return '<svg viewBox="0 0 1280 720" preserveAspectRati
       if(playing) status.innerHTML="正在播放 · <b>雨巷佳人</b> · 第 "+(i+1)+" / "+LINES.length+" 句";
     } else {
       var gapKind = t<LINES[0].start ? "intro" : (nx>=LINES.length ? "outro" : (LINES[nx].start-t>8 ? "inter" : "short"));
-      if(gapKind==="intro"){ showScene("girl",false,false); tcSub.textContent="词 曲 唱 · 片 头"; titlecard.classList.add("on"); }
-      else if(gapKind==="outro"){ showScene("watercenter",false,false); tcSub.textContent="词 曲 唱 · 片 尾"; titlecard.classList.add("on"); }
-      else if(gapKind==="inter"){ showScene("pipa",false,true); tcSub.textContent="间 奏 · 筝 与 琵 琶"; titlecard.classList.add("on"); }
+      if(gapKind==="intro"){ showScene("girl",false,false); titlecard.classList.add("on"); }
+      else if(gapKind==="outro"){ showScene("watercenter",false,false); titlecard.classList.add("on"); }
+      else if(gapKind==="inter"){ showScene("pipa",false,true); titlecard.classList.add("on"); }
       else { titlecard.classList.remove("on"); }
       kPrev.textContent=""; kNext.textContent = nx<LINES.length ? LINES[nx].text : "";
       kCur.classList.add("k-idle"); kBase.textContent = gapKind==="short" ? "♪" : ""; kFill.textContent=""; kFill.style.width="0%";
